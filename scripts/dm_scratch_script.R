@@ -171,18 +171,56 @@ make_ocdat_schema_dataframe( ocdat_package,
 
 
 
+   x <- list(x = 1:10, y = 4, z = list(a = 1, b = 2))
+   str(x)
+   str(purrr::list_modify(x, z = list(a = 1:5)))
+
+
+   #
+   #
+   # rlang::hash(c(1, 2, 3)) == rlang::hash(c(1, 2, 3))
+   #
+   #
+   # my_list <- list(a = "blah",
+   #                 datasets = list())
+   #
+   # x <- "hello"
+   #
+   # my_list$datasets[[x]] <- "world"
+   #
+   # my_list$datasets$hello
+   #
+
+### TEST dm like functions -----
+devtools::load_all()
+
+test_ocd_dp <- ocd_new_data_package()
+
+# add survey
+test_ocd_dp <- ocd_add_dataset(ocd_data_package = test_ocd_dp,dataset_name = "survey")
+
+test_ocd_dp <- ocd_add_pk(test_ocd_dp,dataset_name = "survey",col_name = "id",universal_name = "survey_id")
+
+test_ocd_dp <- ocd_add_fk(test_ocd_dp,dataset_name = "survey",col_name = "hhid",universal_name = "household_id")
+
+# add household
+
+test_ocd_dp <- ocd_add_dataset(ocd_data_package = test_ocd_dp,dataset_name = "household")
+
+test_ocd_dp <- ocd_add_pk(test_ocd_dp,dataset_name = "household",col_name = "id",universal_name = "household_id")
+
+test_ocd_dp <- ocd_add_fk(test_ocd_dp,dataset_name = "household",col_name = "sid",universal_name = "survey_id")
+
+# add mos
+
+test_ocd_dp <- ocd_add_dataset(ocd_data_package = test_ocd_dp,dataset_name = "mosquito")
+
+test_ocd_dp <- ocd_add_pk(test_ocd_dp,dataset_name = "mosquito",col_name = "id",universal_name = "mosquito_id")
+
+test_ocd_dp <- ocd_add_fk(test_ocd_dp,dataset_name = "mosquito",col_name = "Survey Id",universal_name = "survey_id")
 
 
 
-
-
-
-
-
-
-
-
-
-
-
+test_ocd_dp$pks
+test_ocd_dp$fks
 
